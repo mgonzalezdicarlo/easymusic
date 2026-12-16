@@ -11,8 +11,10 @@ export async function signUpAndOnboard(page: Page) {
   await page.getByRole("button", { name: "Create account" }).click();
 
   await expect(page).toHaveURL(/\/dashboard$/);
-  await page.getByRole("button", { name: "Get started" }).click();
-  await expect(page.getByRole("dialog")).toBeHidden();
+
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("button", { name: "Get started" }).click();
+  await expect(dialog).toBeHidden();
 
   return email;
 }
