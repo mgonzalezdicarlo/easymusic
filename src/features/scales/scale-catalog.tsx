@@ -1,11 +1,19 @@
 "use client";
 
-import { Archive, ArchiveRestore, Check, Pencil, Plus } from "lucide-react";
+import {
+  Archive,
+  ArchiveRestore,
+  Check,
+  History,
+  Pencil,
+  Plus,
+} from "lucide-react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useId, useMemo, useState, useTransition } from "react";
 import { toast } from "sonner";
 
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { GENERIC_ERROR } from "@/features/auth/messages";
 import { updateUserScaleRequest } from "@/features/scales/api";
@@ -239,6 +247,17 @@ export function ScaleCatalog({ scales, setups }: Readonly<ScaleCatalogProps>) {
                                     </p>
                                   </div>
                                   <div className="flex gap-1">
+                                    <Link
+                                      href={`/scales/${setup.id}`}
+                                      aria-label={`View history: ${name}, ${label}`}
+                                      className={buttonVariants({
+                                        size: "sm",
+                                        variant: "ghost",
+                                      })}
+                                    >
+                                      <History aria-hidden="true" />
+                                      History
+                                    </Link>
                                     {archived ? (
                                       <Button
                                         type="button"
