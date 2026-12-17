@@ -10,7 +10,9 @@ export async function signUpAndOnboard(page: Page) {
   await page.getByLabel("Password").fill("correct-horse-battery");
 
   const signUpResponsePromise = page.waitForResponse(
-      (res) => res.url().includes("/api/auth/sign-up/email") && res.request().method() === "POST",
+    (res) =>
+      res.url().includes("/api/auth/sign-up/email") &&
+      res.request().method() === "POST",
   );
 
   await page.getByRole("button", { name: "Create account" }).click();
