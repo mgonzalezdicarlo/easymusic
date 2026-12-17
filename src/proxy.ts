@@ -11,15 +11,6 @@ export async function proxy(request: NextRequest) {
 
   const session = await auth.api.getSession({ headers: request.headers });
 
-  console.log(
-      "[proxy]",
-      request.nextUrl.pathname,
-      "session:",
-      Boolean(session),
-      "cookie:",
-      request.cookies.has("better-auth.session_token"),
-  );
-
   if (session) return NextResponse.next();
 
   return NextResponse.redirect(new URL("/sign-in", request.url));

@@ -12,7 +12,6 @@ export async function requirePageUser(): Promise<AuthenticatedUser> {
     return await requireUser();
   } catch (error) {
     if (error instanceof ApiError && error.status === 401) {
-      console.log("[requirePageUser] 401, redirecting to /sign-in");
       redirect("/sign-in");
     }
 
